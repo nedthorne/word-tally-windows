@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <title>Word Tally</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <div id="app" class="app">
+
+    <!-- STATUS -->
+    <div id="status-banner" class="status-banner" hidden></div>
+
+    <!-- SESSION COUNTER (signature element) -->
+    <section class="panel counter-panel">
+      <div class="eyebrow">Current session</div>
+      <div id="counter" class="counter" aria-live="polite">
+        <span class="counter-sign" id="counter-sign">+</span><span id="counter-digits">0000</span>
+      </div>
+      <div class="counter-sub">
+        <span id="doc-total">0</span> words in document
+      </div>
+      <div class="btn-row">
+        <button id="btn-start" class="btn btn-brass">Start session</button>
+        <button id="btn-save" class="btn btn-outline" disabled>Save to ledger</button>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- GOALS -->
+    <section class="panel">
+      <div class="eyebrow">Today</div>
+      <div class="goal-row">
+        <div class="goal-label">
+          <span id="daily-total">0</span> / <span id="daily-goal-label">500</span> words
+        </div>
+        <div class="goal-pct" id="daily-pct">0%</div>
+      </div>
+      <div class="bar-track"><div id="daily-bar" class="bar-fill brass"></div></div>
+
+      <div class="eyebrow eyebrow-spaced">Overall goal</div>
+      <div class="goal-row">
+        <div class="goal-label">
+          <span id="overall-total">0</span> / <span id="overall-goal-label">80000</span> words
+        </div>
+        <div class="goal-pct" id="overall-pct">0%</div>
+      </div>
+      <div class="bar-track"><div id="overall-bar" class="bar-fill brick"></div></div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- HISTORY -->
+    <section class="panel">
+      <div class="eyebrow">Last 14 days</div>
+      <div id="history-chart" class="history-chart" aria-label="Word count history, last 14 days"></div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SETTINGS -->
+    <details class="settings">
+      <summary>Settings</summary>
+      <div class="settings-body">
+        <label class="field">
+          <span>Daily goal (words)</span>
+          <input type="number" id="input-daily-goal" min="0" step="10" />
+        </label>
+        <label class="field">
+          <span>Overall goal (words)</span>
+          <input type="number" id="input-overall-goal" min="0" step="100" />
+        </label>
+        <button id="btn-reset-session" class="btn btn-ghost">Reset current session</button>
+        <button id="btn-reset-ledger" class="btn btn-ghost btn-danger">Clear all ledger data</button>
+        <div class="settings-note">Ledger data is stored locally in this Word installation only.</div>
+      </div>
+    </details>
+
+  </div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
